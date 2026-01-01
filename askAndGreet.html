@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Greet   greet.html -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Info Greeting</title>
+    <style>
+        /*  camelCase,  PascalCase, snake_case */
+        body {
+            font-family: Arial, sans-serif;/*Arial шрифт который уже имеется в CSS*/
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: #eef;
+        }
+
+        button {
+            padding: 0.5em 1em;/*em это величина относительно веричине шрифта элемента*/
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: #007BFF;
+            color: white;
+        }
+        /* C C++ C# */
+        #output {
+            margin-top: 1em;
+            font-size: 1.2em;
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="startBtn">Enter Your Info</button>
+    <div id="output"></div>
+
+    <script>//```````````````````````````````
+        function askAndGreet() {
+            /*Shows a dialog to the user
+            The built-in browser function prompt(...) pops 
+            up a small modal dialog with your provided 
+            message (“What is your name?”) and an input field.
+            The user can type something in (or hit “Cancel”), 
+            then click “OK” (or “Cancel”).
+            Captures the user’s response
+            Whatever the user types is returned by prompt(...) as a string.
+            If the user clicks “Cancel” (or closes the dialog), 
+            prompt returns null.
+            Stores it in a constant
+            Using const name = … declares a read-only variable 
+            called name and initializes it to that returned value.
+            After this line runs, you can refer to name 
+            later in your script, e.g.:*/
+            /*prompt is the same as:
+            if (name !== null && name.trim() !== "") {
+                alert(`Hello, ${name}!`);
+            } else {
+                alert("You didn't tell me your name.");
+            }
+            */ 
+            // Prompt for name (string)
+            const name = prompt("What is your name?");
+            // Prompt for age (integer)
+            const ageInput = prompt("How old are you?");
+            /*ageInput (the string to convert)
+            This is whatever string you got (e.g. from a prompt or an input field).
+            10 (the radix, or “base”)
+            This tells JavaScript how to interpret the digits in the string.
+            Why specify the radix?
+            Decimal vs. other bases
+            If you don’t pass a radix, JavaScript will try to guess the base:
+            Strings starting with "0x" or "0X" → hexadecimal (base 16)
+            Strings starting with "0" (in older engines) → octal (base 8)
+            (This behavior was inconsistent across browsers and is now discouraged.)
+            Otherwise → decimal (base 10)
+            Explicit is safer
+            By always passing 10, you ensure you're interpreting 
+            the string as a standard base-10 number, no matter what 
+            its prefix is or which browser your code runs in.*/
+            const age = parseInt(ageInput, 10);
+            /*This line of JavaScript does three main things:
+            Shows a confirmation dialog
+            The built-in browser function confirm(...) 
+            displays a modal with your message (“Are you 
+            male? (OK = Yes, Cancel = No)”) and two buttons: OK and Cancel.
+            Returns a boolean
+            If the user clicks OK, confirm returns the boolean true.
+            If the user clicks Cancel (or closes the dialog), it returns false.
+            Stores that result in a constant
+            Using const isMale = … declares a variable named 
+            isMale and initializes it with the boolean result of the confirm.
+            Because it’s a const, you cannot reassign isMale later in your code.*/
+            // Confirm gender (boolean)
+            const isMale = confirm("Are you male? (OK = Yes, Cancel = No)");
+            // Prompt for height (float)
+            const heightInput = prompt("What is your height in meters? (e.g. 1.75)");
+            const height = parseFloat(heightInput);
+            
+            // Build greeting
+            let greeting = `Hello ${name}! Your age: ${age} and your height: ${height}m.`;
+            greeting += isMale ? " You are male." : " You are female.";
+            /*
+            if (isMale){
+                greeting += " You are male.";
+            }else{
+                greeting += " You are female.";
+            }
+            //or
+            if (isMale === true) {
+                greeting += " You are male.";
+            } else if (isMale === false) {
+                greeting += " You are female.";
+            } else {
+                greeting += " Gender not specified.";
+            }
+            */
+            //greeting = greeting + isMale
+            // Display result
+            document.getElementById('output').textContent = greeting;
+
+            // collection list
+            const friends = ['Almaz', 'Olia', 'Anna', 'Bakyt', 'Tania'];
+            const out = document.getElementById('output');
+            for (let i = 0; i < friends.length; i++) {
+                const line = document.createElement('div');
+                line.textContent = (i + 1) + " Friend : " + friends[i];
+                out.appendChild(line);
+            }
+            // collection
+            
+        }
+
+        document.getElementById('startBtn').addEventListener('click', askAndGreet);
+
+        var someInt = 13;
+        var someStr = "Hello";
+        var someBool = true;
+        var someList = [45, 67, 88, 99];
+        var someFloat = 5.67;
+        var printMessages = function (int, str, bool, list, float) {
+            console.log(`int = ${int}, string = ${str}, bool = ${bool}, float = ${float}, list = ${list.join(", ")}`);
+        }
+        printMessages(someInt, someStr, someBool, someList, someFloat);
+    </script>
+</body>
+
+</html>
+<!--
+1 - Что такое JS ?
+2 - Что такое visual studio code ?
+3 - Что такое переменные в JS ?
+
+4 - Что такое типы данных в JS ?
+5 - Что такое if-else в JS ?
+6 - Что такое циклы в JS ?
+
+7 - Что такое логические операторы в JS ?
+8 - Что такое операторы сравнения в JS ? a < b | a > b | a == b | a != b | a <= b | a >= b
+9 - Что такое методы или функции в JS ?
+10 - Как получить тег из HTML в JS ? 
+-->
